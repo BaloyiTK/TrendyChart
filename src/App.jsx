@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 
 const products = [
   {
-    id: 'bodylotion', category: 'BODY CARE', name: 'PareCure BEAUTY Body Lotion',
+    id: 'bodylotion', category: 'BODY CARE', name: 'TrendyChart BEAUTY Body Lotion',
     detail: 'Nourish · Hydrate · Rejuvenate · 250 ml',
     tagline: 'NOURISH • HYDRATE • REJUVENATE — FOR SOFT, SMOOTH & HEALTHY SKIN',
     subTagline: 'SILKY SMOOTH SKIN EVERYDAY',
@@ -13,12 +13,12 @@ const products = [
     directions: 'Apply generously to clean, dry skin. Massage gently until fully absorbed. Use daily, preferably after bathing, for soft, smooth, and nourished skin.',
     warnings: 'FOR EXTERNAL USE ONLY. AVOID CONTACT WITH EYES. IF CONTACT OCCURS, RINSE IMMEDIATELY WITH WATER.',
     claims: ['Paraben Free', 'Sulfate Free', 'Cruelty Free'],
-    manufacturer: 'Manufactured for: PareCure Beauty — A STEP TOWARDS NATURAL BEAUTY | www.parecurebeauty.com',
+    manufacturer: 'Manufactured for: TrendyChart Beauty — A STEP TOWARDS NATURAL BEAUTY | ',
     barcode: '8 906123 456819',
-    price: 129.99, image: '/assets/logo/body-lotion-250ml.png', applicationImage: '/assets/logo/body-lotion-250ml-application.PNG', skinImage: '/assets/logo/body-lotion-250ml-closeup.PNG', tone: 'blush', alt: 'PareCure BEAUTY Body Lotion, 250 ml'
+    price: 129.99, image: '/assets/logo/body-lotion-250ml.png', applicationImage: '/assets/logo/body-lotion-250ml-application.PNG', skinImage: '/assets/logo/body-lotion-250ml-closeup.PNG', tone: 'blush', alt: 'TrendyChart BEAUTY Body Lotion, 250 ml'
   },
   {
-    id: 'oil', category: 'BODY CARE', name: 'PareCure BEAUTY Tissue Oil',
+    id: 'oil', category: 'BODY CARE', name: 'TrendyChart BEAUTY Tissue Oil',
     detail: 'Nourish · Repair · Renew · 50 ml',
     tagline: 'NOURISH • REPAIR • RENEW — FOR SMOOTHER, FIRMER & HEALTHY SKIN',
     description: 'A lightweight, fast-absorbing formula enriched with natural oils and Vitamin E that deeply nourishes, helps improve skin elasticity, and reduces the appearance of stretch marks, scars, and uneven skin tone for soft, smooth, and radiant skin.',
@@ -28,12 +28,12 @@ const products = [
     directions: 'Apply a few drops to clean, dry skin. Gently massage in circular motions until fully absorbed. Use twice daily for best results.',
     warnings: 'FOR EXTERNAL USE ONLY. AVOID CONTACT WITH EYES. IF CONTACT OCCURS, RINSE IMMEDIATELY WITH WATER.',
     claims: ['Paraben Free', 'Sulfate Free', 'Cruelty Free'],
-    manufacturer: 'Manufactured for: PareCure Beauty — A STEP TOWARDS NATURAL BEAUTY | www.parecurebeauty.com',
+    manufacturer: 'Manufactured for: TrendyChart Beauty — A STEP TOWARDS NATURAL BEAUTY | ',
     barcode: '8 906123 456833',
-    price: 99.99, image: '/assets/logo/tissue-oil-50ml.jpg.png', applicationImage: '/assets/logo/tissue-oil-50ml-Application.PNG', skinImage: '/assets/logo/tissue-oil-50ml-closeup.PNG', tone: 'olive', alt: 'PareCure BEAUTY Tissue Oil, 50 ml'
+    price: 99.99, image: '/assets/logo/tissue-oil-50ml.jpg.png', applicationImage: '/assets/logo/tissue-oil-50ml-Application.PNG', skinImage: '/assets/logo/tissue-oil-50ml-closeup.PNG', tone: 'olive', alt: 'TrendyChart BEAUTY Tissue Oil, 50 ml'
   },
   {
-    id: 'facewash', category: 'FACE CARE', name: 'PareCure BEAUTY Face Wash',
+    id: 'facewash', category: 'FACE CARE', name: 'TrendyChart BEAUTY Face Wash',
     detail: 'Cleanse · Refresh · Reveal · 100 ml',
     tagline: 'CLEANSE • REFRESH • REVEAL — FOR HEALTHY, RADIANT SKIN',
     description: 'Gently cleanses away dirt, excess oil, and impurities while nourishing skin with Aloe Vera, Green Tea, and Vitamin E to keep skin fresh, clean, revitalized, soft, smooth, and naturally radiant every day.',
@@ -43,12 +43,12 @@ const products = [
     directions: 'Take a small amount, apply to wet face, gently massage in circular motions, and rinse thoroughly. Use twice daily for best results.',
     warnings: 'FOR EXTERNAL USE ONLY. AVOID CONTACT WITH EYES. IF CONTACT OCCURS, RINSE IMMEDIATELY WITH WATER.',
     claims: ['Paraben Free', 'Sulfate Free', 'Cruelty Free'],
-    manufacturer: 'Manufactured for: PareCure Beauty — A STEP TOWARDS NATURAL BEAUTY | www.parecurebeauty.com',
+    manufacturer: 'Manufactured for: TrendyChart Beauty — A STEP TOWARDS NATURAL BEAUTY | ',
     barcode: '8 906123 456789',
-    price: 79.99, image: '/assets/logo/face-wash-100ml.png', applicationImage: '/assets/logo/face-wash-100ml-application.PNG', skinImage: '/assets/logo/face-wash-100ml-closeup.PNG', tone: 'blush', alt: 'PareCure BEAUTY Face Wash, 100 ml'
+    price: 79.99, image: '/assets/logo/face-wash-100ml.png', applicationImage: '/assets/logo/face-wash-100ml-application.PNG', skinImage: '/assets/logo/face-wash-100ml-closeup.PNG', tone: 'blush', alt: 'TrendyChart BEAUTY Face Wash, 100 ml'
   },
   {
-    id: 'brightening-serum', category: 'FACE CARE', name: 'PareCure BEAUTY Brightening Serum',
+    id: 'brightening-serum', category: 'FACE CARE', name: 'TrendyChart BEAUTY Brightening Serum',
     detail: 'Radiant · Even tone · Healthy glow · 50 ml',
     tagline: 'RADIANT • EVEN TONE • HEALTHY GLOW — FOR BRIGHTER, YOUNGER LOOKING SKIN',
     subTagline: 'SKIN THAT GLOWS NATURALLY',
@@ -59,9 +59,9 @@ const products = [
     directions: 'Apply 2–3 drops to clean, dry face and neck. Gently massage until fully absorbed. Use twice daily (morning and evening) for best results.',
     warnings: 'FOR EXTERNAL USE ONLY. AVOID CONTACT WITH EYES. IF CONTACT OCCURS, RINSE IMMEDIATELY WITH WATER.',
     claims: ['Paraben Free', 'Sulfate Free', 'Cruelty Free'],
-    manufacturer: 'Manufactured for: PareCure Beauty — A STEP TOWARDS NATURAL BEAUTY | www.parecurebeauty.com',
+    manufacturer: 'Manufactured for: TrendyChart Beauty — A STEP TOWARDS NATURAL BEAUTY | ',
     barcode: '8 906123 456789',
-    price: 179.99, image: '/assets/logo/brightening-serum-50ml.png', applicationImage: '/assets/logo/brightening-serum-50ml-application.PNG', skinImage: '/assets/logo/brightening-serum-50ml-closeup.PNG', tone: 'sand', alt: 'PareCure BEAUTY Brightening Serum, 50 ml'
+    price: 179.99, image: '/assets/logo/brightening-serum-50ml.png', applicationImage: '/assets/logo/brightening-serum-50ml-application.PNG', skinImage: '/assets/logo/brightening-serum-50ml-closeup.PNG', tone: 'sand', alt: 'TrendyChart BEAUTY Brightening Serum, 50 ml'
   },
 ];
 const photo = (id, width = 900) => id.startsWith('/') ? id : 'https://images.unsplash.com/' + id + '?auto=format&fit=crop&w=' + width + '&q=85';
@@ -112,7 +112,7 @@ function ProductCard({ product, onAdd, onOpen }) {
   return <article className="product-card">
     <div className={'product-image ' + product.tone}>
       <span className="product-tag">{product.category}</span>
-      <span className="product-card-badge">PARECURE ESSENTIAL</span>
+      <span className="product-card-badge">TrendyChart ESSENTIAL</span>
       <img src={photo(product.image)} alt={'View details for ' + product.name + '. ' + product.alt} loading="lazy" decoding="async" width="640" height="640" tabIndex={0} role="button" onClick={() => onOpen(product)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onOpen(product); } }} aria-label={'View details for ' + product.name} />
       <button type="button" className="product-quick-add" onClick={() => onAdd(product)} aria-label={'Add ' + product.name + ' to bag'}>＋</button>
       <span className="product-image-hint">VIEW PRODUCT</span>
@@ -157,7 +157,7 @@ function ProductDetailDialog({ product, onClose, onAdd }) {
 
         </div>
         <div className="product-detail-content">
-          <p className="eyebrow">{product.category} · PARECURE</p>
+          <p className="eyebrow">{product.category} · TrendyChart</p>
           <h2 id="product-detail-title">{product.name}</h2>
           <p className="product-detail-size">{product.detail}</p>
           <strong className="product-detail-price">{money(product.price)}</strong>
@@ -174,7 +174,7 @@ function ProductDetailDialog({ product, onClose, onAdd }) {
             <section><h3>Ingredients</h3><p>{ingredients}</p></section>
             <section><h3>How to use</h3><p>{directions}</p></section>
             <section><h3>Warnings & precautions</h3><p>{product.warnings || 'Check the product packaging before use.'}</p>{product.claims?.length > 0 && <p className="product-detail-claims">{product.claims.join(' · ')}</p>}</section>
-            <section><h3>Manufacturer</h3><p>{product.manufacturer || 'PareCure Beauty'}</p><p>Barcode: {product.barcode || 'Not provided'}</p></section>
+            <section><h3>Manufacturer</h3><p>{product.manufacturer || 'TrendyChart Beauty'}</p><p>Barcode: {product.barcode || 'Not provided'}</p></section>
           </div>
           <div className="product-detail-actions"><div className="detail-quantity" aria-label="Quantity"><button onClick={() => setQuantity((value) => Math.max(1, value - 1))} aria-label="Decrease quantity">−</button><span>{quantity}</span><button onClick={() => setQuantity((value) => Math.min(99, value + 1))} aria-label="Increase quantity">+</button></div><button className="button button-dark detail-add-button" onClick={() => onAdd({ ...product, quantity })}>Add {quantity} to bag · {money(product.price * quantity)} <span>↗</span></button></div>
         </div>
@@ -190,7 +190,7 @@ function AccountDialog({ onClose }) {
   return <div className="account-overlay" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
     <section ref={dialogRef} className="account-dialog" role="dialog" aria-modal="true" aria-labelledby="account-title" tabIndex={-1}>
       <button className="dialog-close" onClick={onClose} aria-label="Close account dialog">×</button>
-      <p className="eyebrow">YOUR PARECURE ACCOUNT</p>
+      <p className="eyebrow">YOUR TrendyChart ACCOUNT</p>
       <h2 id="account-title">{mode === 'signin' ? 'Welcome back.' : 'Create your account.'}</h2>
       <p className="account-intro">{mode === 'signin' ? 'Sign in to keep your details and orders together.' : 'A few details are all you need to get started.'}</p>
       <div className="account-tabs"><button className={mode === 'signin' ? 'active' : ''} onClick={() => { setMode('signin'); setSubmitted(false); }}>Sign in</button><button className={mode === 'signup' ? 'active' : ''} onClick={() => { setMode('signup'); setSubmitted(false); }}>Create account</button></div>
@@ -202,7 +202,7 @@ function AccountDialog({ onClose }) {
         <button className="button button-dark account-submit" type="submit">{mode === 'signin' ? 'Sign in' : 'Create account'} <span>↗</span></button>
         {submitted && <p className="form-notice" role="status">The account service is not connected yet. Your details have not been sent or saved.</p>}
       </form>
-      <p className="account-footnote">Secure account access will be enabled when PareCure authentication is connected.</p>
+      <p className="account-footnote">Secure account access will be enabled when TrendyChart authentication is connected.</p>
     </section>
   </div>;
 }
@@ -236,7 +236,7 @@ function CheckoutDialog({ bag, subtotal, onClose, onOrderComplete }) {
   return <div className="checkout-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
     <section ref={dialogRef} className="checkout-dialog" role="dialog" aria-modal="true" aria-labelledby="checkout-title" tabIndex={-1}>
       <button className="dialog-close" onClick={onClose} aria-label="Close checkout">×</button>
-      <div className="checkout-topline"><span>PARECURE BEAUTY</span><span><span className="checkout-lock">▣</span> SECURE CHECKOUT</span></div>
+      <div className="checkout-topline"><span>TrendyChart BEAUTY</span><span><span className="checkout-lock">▣</span> SECURE CHECKOUT</span></div>
       <div className="checkout-progress" aria-label="Checkout progress">
         <span className={stage === 'details' ? 'active' : 'complete'}>1. Delivery</span><i />
         <span className={stage === 'payment' || stage === 'result' ? 'active' : stage === 'confirmation' ? 'complete' : ''}>2. Payment</span><i />
@@ -246,7 +246,7 @@ function CheckoutDialog({ bag, subtotal, onClose, onOrderComplete }) {
       {stage === 'details' && <>
         <p className="eyebrow">ALMOST YOURS</p>
         <h2 id="checkout-title">Delivery details.</h2>
-        <p className="checkout-intro">Choose how you would like to receive your PareCure essentials.</p>
+        <p className="checkout-intro">Choose how you would like to receive your TrendyChart essentials.</p>
         <div className="payment-methods delivery-methods">
           <label className={deliveryMethod === 'delivery' ? 'selected' : ''}><input type="radio" name="delivery-method" value="delivery" checked={deliveryMethod === 'delivery'} onChange={() => setDeliveryMethod('delivery')} /><span className="payment-method-icon">⌂</span><span><strong>Deliver to my address</strong><small>Receive your order at your door</small></span><b>›</b></label>
           <label className={deliveryMethod === 'collection' ? 'selected' : ''}><input type="radio" name="delivery-method" value="collection" checked={deliveryMethod === 'collection'} onChange={() => setDeliveryMethod('collection')} /><span className="payment-method-icon">⌖</span><span><strong>Collect at store</strong><small>Pick up your order in person</small></span><b>›</b></label>
@@ -319,7 +319,7 @@ function CheckoutDialog({ bag, subtotal, onClose, onOrderComplete }) {
 export default function App() {
   const [bag, setBag] = useState(() => {
     try {
-      const saved = JSON.parse(window.localStorage.getItem('parecure-bag-v1') || '[]');
+      const saved = JSON.parse(window.localStorage.getItem('TrendyChart-bag-v1') || '[]');
       if (!Array.isArray(saved)) return [];
       return saved.map((entry) => {
         const product = entry && products.find((item) => item.id === entry.id);
@@ -346,7 +346,7 @@ export default function App() {
 
   useEffect(() => {
     try {
-      window.localStorage.setItem('parecure-bag-v1', JSON.stringify(bag.map(({ id, quantity }) => ({ id, quantity }))));
+      window.localStorage.setItem('TrendyChart-bag-v1', JSON.stringify(bag.map(({ id, quantity }) => ({ id, quantity }))));
     } catch {
       // Keep the current in-memory bag if browser storage is unavailable.
     }
@@ -354,7 +354,7 @@ export default function App() {
 
   useEffect(() => {
     const syncBag = (event) => {
-      if (event.key !== 'parecure-bag-v1') return;
+      if (event.key !== 'TrendyChart-bag-v1') return;
       try {
         const saved = JSON.parse(event.newValue || '[]');
         if (Array.isArray(saved)) setBag(saved.map((entry) => {
@@ -395,9 +395,9 @@ export default function App() {
   const itemCount = bag.reduce((total, item) => total + item.quantity, 0);
 
   return <>
-    <div className="announcement">A little care goes a long way <span>✳</span> Discover the PareCure ritual</div>
+    <div className="announcement">A little care goes a long way <span>✳</span> Discover the TrendyChart ritual</div>
     <header className="site-header">
-      <a className="wordmark" href="#top" aria-label="PareCure home"><img className="brand-logo" src="/assets/logo/parecure-logo.png" alt="PareCure Beauty" /></a>
+      <a className="wordmark" href="#top" aria-label="TrendyChart home"><img className="brand-logo" src="/assets/logo/trendychart-logo.svg" alt="TrendyChart Beauty" /></a>
       <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen(!menuOpen)}>☰</button>
       <nav id="primary-navigation" className={'main-nav ' + (menuOpen ? 'open' : '')} aria-label="Main navigation"><a href="#shop" onClick={() => { setCategory('ALL'); setMenuOpen(false); }}>Shop all</a><button type="button" className="menu-category" onClick={() => { setCategory('FACE CARE'); setMenuOpen(false); document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' }); }}>Face care</button><button type="button" className="menu-category" onClick={() => { setCategory('BODY CARE'); setMenuOpen(false); document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' }); }}>Body care</button><a href="#story" onClick={() => setMenuOpen(false)}>Our philosophy</a><a href="#ritual" onClick={() => setMenuOpen(false)}>The ritual</a></nav>
       <div className="header-actions"><button className="account-button" onClick={() => setAccountOpen(true)}>Account</button><button className="bag-button" onClick={() => setBagOpen(true)} aria-label={'Open shopping bag, ' + itemCount + ' items'}>Bag <span>{itemCount}</span></button></div>
@@ -405,7 +405,7 @@ export default function App() {
     <main id="top">
       <section className="hero">
         <div className="hero-copy"><p className="eyebrow">YOUR SKIN. YOUR STORY.</p><h1>Feel good in<br /><em>your own skin.</em></h1><p className="hero-intro">Thoughtful skincare for the moments you give back to yourself. Meet your new everyday ritual.</p><a className="button button-dark" href="#shop">Explore the collection <span>↗</span></a><div className="hero-note"><span className="gold-dot" /> Made for your daily moment of care</div></div>
-        <div className="hero-visual"><img src="/assets/logo/HeroImage.png" alt="Woman gently applying face cream to her cheek" loading="eager" fetchPriority="high" decoding="async" width="1200" height="900" /><div className="image-caption"><span>THE PARECURE EDIT</span><span>01 / EVERYDAY ESSENTIALS</span></div></div>
+        <div className="hero-visual"><img src="/assets/logo/HeroImage.png" alt="Woman gently applying face cream to her cheek" loading="eager" fetchPriority="high" decoding="async" width="1200" height="900" /><div className="image-caption"><span>THE TrendyChart EDIT</span><span>01 / EVERYDAY ESSENTIALS</span></div></div>
         <div className="hero-side-note">CARE THAT FEELS LIKE YOU · EST. WITH INTENTION</div>
       </section>
       <section className="ticker" aria-label="Brand values"><span>SKINCARE WITH INTENTION</span><b>✳</b><span>YOUR DAILY RITUAL</span><b>✳</b><span>CONFIDENCE IN EVERY DROP</span><b>✳</b><span>SKINCARE WITH INTENTION</span></section>
@@ -420,11 +420,11 @@ export default function App() {
         <div className="product-grid">{visibleProducts.map((product) => <ProductCard key={product.id} product={product} onAdd={addToBag} onOpen={setSelectedProduct} />)}</div>
         {!visibleProducts.length && <p className="no-products">No products match that search. Try another name or category.</p>}
       </section>
-      <section className="story section" id="story"><div className="story-copy"><p className="eyebrow">A MORE MINDFUL ROUTINE</p><h2>Less noise.<br /><em>More care.</em></h2><p>We believe skincare should feel personal, uncomplicated and considered. PareCure is about showing up for yourself, one small ritual at a time.</p><a className="text-link" href="#ritual">Get to know us <span>↗</span></a></div></section>
+      <section className="story section" id="story"><div className="story-copy"><p className="eyebrow">A MORE MINDFUL ROUTINE</p><h2>Less noise.<br /><em>More care.</em></h2><p>We believe skincare should feel personal, uncomplicated and considered. TrendyChart is about showing up for yourself, one small ritual at a time.</p><a className="text-link" href="#ritual">Get to know us <span>↗</span></a></div></section>
       <section className="ritual section" id="ritual"><p className="eyebrow">MAKE SPACE FOR YOU</p><h2>Your skin deserves<br /><em>a little intention.</em></h2><p>Build a routine that feels good, fits your day and gives you a moment to pause.</p><a className="button button-light" href="#shop">Find your essentials <span>↗</span></a></section>
-      <section className="newsletter section"><div><p className="eyebrow">NOTES FROM PARECURE</p><h2>A little beauty<br /><em>in your inbox.</em></h2></div><form onSubmit={(event) => { event.preventDefault(); setSubscribed(true); }}><label htmlFor="email">Skincare notes, new launches and thoughtful offers.</label><div className="email-row"><input id="email" type="email" placeholder="Your email address" value={email} onChange={(event) => setEmail(event.target.value)} required /><button type="submit" aria-label="Subscribe">↗</button></div><small>{subscribed ? 'Thank you. Newsletter delivery will be enabled when email services are connected.' : 'By subscribing, you agree to receive updates from PareCure.'}</small></form></section>
+      <section className="newsletter section"><div><p className="eyebrow">NOTES FROM TrendyChart</p><h2>A little beauty<br /><em>in your inbox.</em></h2></div><form onSubmit={(event) => { event.preventDefault(); setSubscribed(true); }}><label htmlFor="email">Skincare notes, new launches and thoughtful offers.</label><div className="email-row"><input id="email" type="email" placeholder="Your email address" value={email} onChange={(event) => setEmail(event.target.value)} required /><button type="submit" aria-label="Subscribe">↗</button></div><small>{subscribed ? 'Thank you. Newsletter delivery will be enabled when email services are connected.' : 'By subscribing, you agree to receive updates from TrendyChart.'}</small></form></section>
     </main>
-    <footer className="footer"><a className="wordmark footer-mark" href="#top" aria-label="PareCure home"><img className="brand-logo" src="/assets/logo/parecure-logo.png" alt="PareCure Beauty" /></a><p>Care for the skin you're in.</p><div className="footer-links"><a href="#shop">Shop</a><button onClick={() => setAccountOpen(true)}>My account</button><a href="mailto:hello@parecure.com">Contact</a><a href="#footer-policies">Delivery & returns</a><a href="#footer-policies">Privacy & terms</a></div><div className="footer-bottom" id="footer-policies"><span>© {new Date().getFullYear()} PareCure Beauty</span><span>Made with intention.</span><a href="mailto:hello@parecure.com">Get in touch ↗</a></div></footer>
+    <footer className="footer"><a className="wordmark footer-mark" href="#top" aria-label="TrendyChart home"><img className="brand-logo" src="/assets/logo/trendychart-logo.svg" alt="TrendyChart Beauty" /></a><p>Care for the skin you're in.</p><div className="footer-links"><a href="#shop">Shop</a><button onClick={() => setAccountOpen(true)}>My account</button><a href="mailto:hello@trendychart.com">Contact</a><a href="#footer-policies">Delivery & returns</a><a href="#footer-policies">Privacy & terms</a></div><div className="footer-bottom" id="footer-policies"><span>© {new Date().getFullYear()} TrendyChart Beauty</span><span>Made with intention.</span><a href="mailto:hello@trendychart.com">Get in touch ↗</a></div></footer>
     {selectedProduct && <ProductDetailDialog product={selectedProduct} onClose={() => setSelectedProduct(null)} onAdd={(product) => { setSelectedProduct(null); setBag((current) => { const existing = current.find((item) => item.id === product.id); return existing ? current.map((item) => item.id === product.id ? { ...item, quantity: item.quantity + product.quantity } : item) : [...current, { ...product }]; }); setBagOpen(true); }} />}
     {bagOpen && <div className="bag-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setBagOpen(false); }}><aside ref={bagDialogRef} className="bag-panel" role="dialog" aria-modal="true" aria-labelledby="bag-title" tabIndex={-1}><button className="overlay-close" onClick={() => setBagOpen(false)} aria-label="Close shopping bag">×</button><div className="bag-heading"><p className="eyebrow">YOUR SELECTION</p><h2 id="bag-title">Your bag <span>({itemCount})</span></h2></div><div className="bag-items">{bag.length ? bag.map((item) => <div className="bag-item" key={item.id}><img src={photo(item.image, 180)} alt="" loading="lazy" decoding="async" width="180" height="180" /><div className="bag-item-copy"><strong>{item.name}</strong><small>{item.detail}</small><b>{money(item.price)}</b><div className="quantity-control"><button onClick={() => updateQuantity(item.id, -1)} aria-label={'Decrease ' + item.name + ' quantity'}>−</button><span>{item.quantity}</span><button onClick={() => updateQuantity(item.id, 1)} aria-label={'Increase ' + item.name + ' quantity'}>+</button><button className="remove-item" onClick={() => setBag((current) => current.filter((entry) => entry.id !== item.id))}>Remove</button></div></div></div>) : <p className="empty-bag">Your bag is taking a little breather.<br />Explore the collection to find your essentials.</p>}</div><div className="bag-summary"><div><span>Subtotal</span><strong>{money(subtotal)}</strong></div><small>Delivery and any applicable charges are calculated at checkout.</small><button className="button button-dark checkout-button" disabled={!bag.length} onClick={() => { setBagOpen(false); setCheckoutOpen(true); }}>Continue to checkout <span>↗</span></button><p>Payment processing is not enabled yet. No payment will be taken.</p></div></aside></div>}
     {checkoutOpen && <CheckoutDialog bag={bag} subtotal={subtotal} onClose={() => setCheckoutOpen(false)} onOrderComplete={() => { setBag([]); setCheckoutOpen(false); }} />}
