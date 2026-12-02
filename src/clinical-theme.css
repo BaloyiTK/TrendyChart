@@ -113,3 +113,39 @@ body{background:#fff;color:var(--ink);font-family:var(--sans);}
 @media(prefers-reduced-motion:reduce){
  .product-card{transition:none;}
 }
+
+
+/* Three-slide homepage hero */
+.hero{min-height:620px;grid-template-columns:.9fr 1.1fr;gap:5%;padding-top:58px;padding-bottom:58px;overflow:hidden;}
+.hero-copy{min-width:0;}
+.hero h1{font-size:clamp(44px,5.2vw,72px);}
+.hero-visual{position:relative;height:500px;min-width:0;border-radius:10px;overflow:hidden;background:#eaf3f6;box-shadow:0 22px 60px rgba(20,61,80,.12);}
+.hero-visual>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;animation:hero-image-in .55s ease both;}
+@keyframes hero-image-in{from{opacity:.55;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}
+.hero-slider-controls{display:flex;align-items:center;gap:13px;margin-top:34px;}
+.hero-slider-controls button,.hero-image-arrow{cursor:pointer;}
+.hero-arrow{width:34px;height:34px;border:1px solid #c9dce4;border-radius:50%;background:#fff;color:#15506c;font-size:17px;display:grid;place-items:center;}
+.hero-arrow:hover,.hero-image-arrow:hover{background:#15506c;color:#fff;}
+.hero-dot{width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:#668391;font:700 9px var(--sans);display:grid;place-items:center;}
+.hero-dot.active{background:#e4f2f6;color:#15506c;box-shadow:inset 0 0 0 1px #a9d0dd;}
+.hero-image-arrow{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border:1px solid rgba(255,255,255,.65);border-radius:50%;background:rgba(255,255,255,.9);color:#15506c;font-size:27px;line-height:1;display:grid;place-items:center;}
+.hero-image-arrow.previous{left:16px;}
+.hero-image-arrow.next{right:16px;}
+.hero .image-caption{background:rgba(18,56,77,.78);}
+@media(max-width:800px){
+ .hero{min-height:0;display:grid;grid-template-columns:1fr;gap:28px;padding:48px 7% 52px;background:#f4fafc!important;background-image:none!important;}
+ .hero-copy{width:100%;max-width:600px;padding:0;}
+ .hero-visual{display:block!important;width:100%;height:420px;border-radius:8px;}
+ .hero-side-note{display:none;}
+ .hero-slider-controls{margin-top:25px;}
+}
+@media(max-width:600px){
+ .hero{padding:40px 6% 44px;}
+ .hero h1{font-size:clamp(40px,11vw,56px);}
+ .hero-visual{height:340px;}
+ .hero-image-arrow{width:34px;height:34px;}
+ .hero-note{margin-top:24px;}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-visual>img{animation:none;}
+}
