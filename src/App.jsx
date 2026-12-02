@@ -324,7 +324,6 @@ function CheckoutDialog({ bag, subtotal, onClose, onOrderComplete }) {
 
 export default function App() {
   const [heroSlide, setHeroSlide] = useState(0);
-  const [heroPaused, setHeroPaused] = useState(false);
   const [bag, setBag] = useState(() => {
     try {
       const saved = JSON.parse(window.localStorage.getItem('TrendyChart-bag-v1') || '[]');
@@ -353,10 +352,11 @@ export default function App() {
   useDialogAccessibility(bagDialogRef, closeBag, bagOpen);
 
   useEffect(() => {
-    if (heroPaused) return undefined;
-    const timer = window.setInterval(() => setHeroSlide((current) => (current + 1) % heroSlides.length), 6500);
+    const timer = window.setInterval(() => {
+      setHeroSlide((current) => (current + 1) % heroSlides.length);
+    }, 4000);
     return () => window.clearInterval(timer);
-  }, [heroPaused]);
+  }, []);
 
   useEffect(() => {
     try {
@@ -417,7 +417,7 @@ export default function App() {
       <div className="header-actions"><button className="account-button" onClick={() => setAccountOpen(true)}>Account</button><button className="bag-button" onClick={() => setBagOpen(true)} aria-label={'Open shopping bag, ' + itemCount + ' items'}>Bag <span>{itemCount}</span></button></div>
     </header>
     <main id="top">
-      <section className="hero" aria-roledescription="carousel" aria-label="TrendyChart featured skincare" onMouseEnter={() => setHeroPaused(true)} onMouseLeave={() => setHeroPaused(false)} onFocusCapture={() => setHeroPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setHeroPaused(false); }}>
+      <section className="hero" aria-roledescription="carousel" aria-label="TrendyChart featured skincare">
         <div className="hero-copy">
           <p className="eyebrow">{heroSlides[heroSlide].eyebrow}</p>
           <h1>{heroSlides[heroSlide].title}<br /><em>{heroSlides[heroSlide].accent}</em></h1>
