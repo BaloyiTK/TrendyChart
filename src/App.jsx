@@ -67,6 +67,12 @@ const products = [
 const photo = (id, width = 900) => id.startsWith('/') ? id : 'https://images.unsplash.com/' + id + '?auto=format&fit=crop&w=' + width + '&q=85';
 const money = (value) => 'R ' + value.toFixed(2);
 
+const heroSlides = [
+  { number: '01', eyebrow: 'YOUR SKIN. YOUR STORY.', title: 'Feel good in', accent: 'your own skin.', description: 'Thoughtful skincare for the moments you give back to yourself. Meet your new everyday ritual.', cta: 'Explore the collection', note: 'Made for your daily moment of care', image: '/assets/logo/HeroImage.png', alt: 'Woman gently applying face cream to her cheek', caption: 'THE TrendyChart EDIT · EVERYDAY ESSENTIALS' },
+  { number: '02', eyebrow: 'CLEANSE · REFRESH · REVEAL', title: 'A fresh start', accent: 'for your skin.', description: 'Wash away the day and welcome a clean, refreshed feeling with our gentle everyday face wash.', cta: 'Discover face care', note: 'A simple first step in your routine', image: '/assets/logo/face-wash-100ml-application.PNG', alt: 'TrendyChart face wash in a skincare application setting', caption: 'FACE CARE · DAILY CLEANSING' },
+  { number: '03', eyebrow: 'RADIANT · EVEN TONE · HEALTHY GLOW', title: 'Let your glow', accent: 'shine through.', description: 'Give your routine a brightening boost with a serum made to hydrate and help even the look of skin tone.', cta: 'Explore brightening care', note: 'A little care, a brighter-looking glow', image: '/assets/logo/brightening-serum-50ml-application.PNG', alt: 'TrendyChart brightening serum in a skincare application setting', caption: 'FACE CARE · BRIGHTENING SERUM' }
+];
+
 function useDialogAccessibility(dialogRef, onClose, active = true) {
   const closeHandlerRef = useRef(onClose);
   closeHandlerRef.current = onClose;
@@ -317,7 +323,7 @@ function CheckoutDialog({ bag, subtotal, onClose, onOrderComplete }) {
 }
 
 export default function App() {
-  const [bag, setBag] = useState(() => {
+  const [heroSlide, setHeroSlide] = useState(0);\n  const [heroPaused, setHeroPaused] = useState(false);\n  const [bag, setBag] = useState(() => {
     try {
       const saved = JSON.parse(window.localStorage.getItem('TrendyChart-bag-v1') || '[]');
       if (!Array.isArray(saved)) return [];
@@ -403,9 +409,25 @@ export default function App() {
       <div className="header-actions"><button className="account-button" onClick={() => setAccountOpen(true)}>Account</button><button className="bag-button" onClick={() => setBagOpen(true)} aria-label={'Open shopping bag, ' + itemCount + ' items'}>Bag <span>{itemCount}</span></button></div>
     </header>
     <main id="top">
-      <section className="hero">
-        <div className="hero-copy"><p className="eyebrow">YOUR SKIN. YOUR STORY.</p><h1>Feel good in<br /><em>your own skin.</em></h1><p className="hero-intro">Thoughtful skincare for the moments you give back to yourself. Meet your new everyday ritual.</p><a className="button button-dark" href="#shop">Explore the collection <span>↗</span></a><div className="hero-note"><span className="gold-dot" /> Made for your daily moment of care</div></div>
-        <div className="hero-visual"><img src="/assets/logo/HeroImage.png" alt="Woman gently applying face cream to her cheek" loading="eager" fetchPriority="high" decoding="async" width="1200" height="900" /><div className="image-caption"><span>THE TrendyChart EDIT</span><span>01 / EVERYDAY ESSENTIALS</span></div></div>
+      <section className="hero" aria-roledescription="carousel" aria-label="TrendyChart featured skincare" onMouseEnter={() => setHeroPaused(true)} onMouseLeave={() => setHeroPaused(false)} onFocusCapture={() => setHeroPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setHeroPaused(false); }}>
+        <div className="hero-copy">
+          <p className="eyebrow">{heroSlides[heroSlide].eyebrow}</p>
+          <h1>{heroSlides[heroSlide].title}<br /><em>{heroSlides[heroSlide].accent}</em></h1>
+          <p className="hero-intro">{heroSlides[heroSlide].description}</p>
+          <a className="button button-dark" href="#shop">{heroSlides[heroSlide].cta} <span>↗</span></a>
+          <div className="hero-note"><span className="gold-dot" /> {heroSlides[heroSlide].note}</div>
+          <div className="hero-slider-controls" aria-label="Choose featured slide">
+            <button type="button" className="hero-arrow" onClick={() => setHeroSlide((current) => (current + heroSlides.length - 1) % heroSlides.length)} aria-label="Previous slide">←</button>
+            {heroSlides.map((slide, index) => <button key={slide.number} type="button" className={'hero-dot ' + (heroSlide === index ? 'active' : '')} onClick={() => setHeroSlide(index)} aria-label={'Show slide ' + (index + 1)} aria-current={heroSlide === index ? 'true' : undefined}><span>{slide.number}</span></button>)}
+            <button type="button" className="hero-arrow" onClick={() => setHeroSlide((current) => (current + 1) % heroSlides.length)} aria-label="Next slide">→</button>
+          </div>
+        </div>
+        <div className="hero-visual">
+          <img key={heroSlides[heroSlide].image} src={heroSlides[heroSlide].image} alt={heroSlides[heroSlide].alt} loading="eager" fetchPriority="high" decoding="async" width="1200" height="900" />
+          <div className="image-caption"><span>{heroSlides[heroSlide].caption}</span><span>{heroSlides[heroSlide].number} / 03</span></div>
+          <button type="button" className="hero-image-arrow previous" onClick={() => setHeroSlide((current) => (current + heroSlides.length - 1) % heroSlides.length)} aria-label="Previous featured slide">‹</button>
+          <button type="button" className="hero-image-arrow next" onClick={() => setHeroSlide((current) => (current + 1) % heroSlides.length)} aria-label="Next featured slide">›</button>
+        </div>
         <div className="hero-side-note">CARE THAT FEELS LIKE YOU · EST. WITH INTENTION</div>
       </section>
       <section className="ticker" aria-label="Brand values"><span>SKINCARE WITH INTENTION</span><b>✳</b><span>YOUR DAILY RITUAL</span><b>✳</b><span>CONFIDENCE IN EVERY DROP</span><b>✳</b><span>SKINCARE WITH INTENTION</span></section>
