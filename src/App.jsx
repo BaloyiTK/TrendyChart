@@ -323,7 +323,9 @@ function CheckoutDialog({ bag, subtotal, onClose, onOrderComplete }) {
 }
 
 export default function App() {
-  const [heroSlide, setHeroSlide] = useState(0);\n  const [heroPaused, setHeroPaused] = useState(false);\n  const [bag, setBag] = useState(() => {
+  const [heroSlide, setHeroSlide] = useState(0);
+  const [heroPaused, setHeroPaused] = useState(false);
+  const [bag, setBag] = useState(() => {
     try {
       const saved = JSON.parse(window.localStorage.getItem('TrendyChart-bag-v1') || '[]');
       if (!Array.isArray(saved)) return [];
@@ -349,6 +351,12 @@ export default function App() {
   const bagDialogRef = useRef(null);
   const closeBag = () => setBagOpen(false);
   useDialogAccessibility(bagDialogRef, closeBag, bagOpen);
+
+  useEffect(() => {
+    if (heroPaused) return undefined;
+    const timer = window.setInterval(() => setHeroSlide((current) => (current + 1) % heroSlides.length), 6500);
+    return () => window.clearInterval(timer);
+  }, [heroPaused]);
 
   useEffect(() => {
     try {
