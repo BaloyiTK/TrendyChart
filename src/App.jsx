@@ -3,19 +3,19 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 const products = [
   {
     id: 'bodylotion', category: 'BODY CARE', name: 'TrendyChart BEAUTY Body Lotion',
-    detail: 'Nourish · Hydrate · Rejuvenate · 250 ml',
+    detail: 'Nourish · Hydrate · Rejuvenate · 400 ml',
     tagline: 'NOURISH • HYDRATE • REJUVENATE — FOR SOFT, SMOOTH & HEALTHY SKIN',
     subTagline: 'SILKY SMOOTH SKIN EVERYDAY',
     description: 'A rich, non-greasy formula that deeply moisturizes and nourishes skin. Enriched with Shea Butter, Aloe Vera, Green Tea, and Vitamin E to help soothe dryness, restore softness, and keep skin healthy, smooth, and radiant all day long.',
     highlights: ['Shea Butter — Deeply moisturizes', 'Aloe Vera — Soothes & calms', 'Green Tea — Antioxidant protection', 'Vitamin E — Nourishes & repairs', 'Deep moisturization', 'Soothes dry skin', 'Improves skin texture', 'Healthy, radiant skin'],
-    suitability: 'Suitable for all skin types', size: '250 ml e',
+    suitability: 'Suitable for all skin types', size: '400 ml e',
     ingredients: 'Aqua, Glycerin, Caprylic/Capric Triglyceride, Cetearyl Alcohol, Shea Butter (Butyrospermum Parkii), Aloe Barbadensis Leaf Extract, Camellia Sinensis (Green Tea) Extract, Tocopheryl Acetate (Vitamin E), Dimethicone, Glyceryl Stearate, Carbomer, Phenoxyethanol, Ethylhexylglycerin, Fragrance, Triethanolamine.',
     directions: 'Apply generously to clean, dry skin. Massage gently until fully absorbed. Use daily, preferably after bathing, for soft, smooth, and nourished skin.',
     warnings: 'FOR EXTERNAL USE ONLY. AVOID CONTACT WITH EYES. IF CONTACT OCCURS, RINSE IMMEDIATELY WITH WATER.',
     claims: ['Paraben Free', 'Sulfate Free', 'Cruelty Free'],
     manufacturer: 'Manufactured for: TrendyChart Beauty — A STEP TOWARDS NATURAL BEAUTY | ',
     barcode: '8 906123 456819',
-    price: 129.99, image: '/assets/logo/body-lotion-250ml.png', applicationImage: '/assets/logo/body-lotion-250ml-application.PNG', skinImage: '/assets/logo/body-lotion-250ml-closeup.PNG', tone: 'blush', alt: 'TrendyChart BEAUTY Body Lotion, 250 ml'
+    price: 129.99, image: '/assets/logo/body-lotion-400ml_new1', tone: 'blush', alt: 'TrendyChart BEAUTY Body Lotion, 400 ml'
   },
   {
     id: 'oil', category: 'BODY CARE', name: 'TrendyChart BEAUTY Tissue Oil',
@@ -30,7 +30,7 @@ const products = [
     claims: ['Paraben Free', 'Sulfate Free', 'Cruelty Free'],
     manufacturer: 'Manufactured for: TrendyChart Beauty — A STEP TOWARDS NATURAL BEAUTY | ',
     barcode: '8 906123 456833',
-    price: 99.99, image: '/assets/logo/tissue-oil-50ml.jpg.png', applicationImage: '/assets/logo/tissue-oil-50ml-Application.PNG', skinImage: '/assets/logo/tissue-oil-50ml-closeup.PNG', tone: 'olive', alt: 'TrendyChart BEAUTY Tissue Oil, 50 ml'
+    price: 99.99, image: '/assets/logo/tissue-oil-50ml_new1', tone: 'olive', alt: 'TrendyChart BEAUTY Tissue Oil, 50 ml'
   },
   {
     id: 'facewash', category: 'FACE CARE', name: 'TrendyChart BEAUTY Face Wash',
@@ -45,7 +45,7 @@ const products = [
     claims: ['Paraben Free', 'Sulfate Free', 'Cruelty Free'],
     manufacturer: 'Manufactured for: TrendyChart Beauty — A STEP TOWARDS NATURAL BEAUTY | ',
     barcode: '8 906123 456789',
-    price: 79.99, image: '/assets/logo/face-wash-100ml.png', applicationImage: '/assets/logo/face-wash-100ml-application.PNG', skinImage: '/assets/logo/face-wash-100ml-closeup.PNG', tone: 'blush', alt: 'TrendyChart BEAUTY Face Wash, 100 ml'
+    price: 79.99, image: '/assets/logo/face-wash-100ml_new1', tone: 'blush', alt: 'TrendyChart BEAUTY Face Wash, 100 ml'
   },
   {
     id: 'brightening-serum', category: 'FACE CARE', name: 'TrendyChart BEAUTY Brightening Serum',
@@ -61,7 +61,7 @@ const products = [
     claims: ['Paraben Free', 'Sulfate Free', 'Cruelty Free'],
     manufacturer: 'Manufactured for: TrendyChart Beauty — A STEP TOWARDS NATURAL BEAUTY | ',
     barcode: '8 906123 456789',
-    price: 179.99, image: '/assets/logo/brightening-serum-50ml.png', applicationImage: '/assets/logo/brightening-serum-50ml-application.PNG', skinImage: '/assets/logo/brightening-serum-50ml-closeup.PNG', tone: 'sand', alt: 'TrendyChart BEAUTY Brightening Serum, 50 ml'
+    price: 179.99, image: '/assets/logo/brightening-serum-50ml_new1', tone: 'sand', alt: 'TrendyChart BEAUTY Brightening Serum, 50 ml'
   },
 ];
 const photo = (id, width = 900) => id.startsWith('/') ? id : 'https://images.unsplash.com/' + id + '?auto=format&fit=crop&w=' + width + '&q=85';
@@ -138,8 +138,8 @@ function ProductDetailDialog({ product, onClose, onAdd }) {
   useDialogAccessibility(dialogRef, onClose);
   const gallery = [
     { src: product.image, alt: product.alt, label: 'Product packaging', type: 'pack' },
-    { src: product.applicationImage || 'photo-1556228720-195a672e8a03', alt: 'Skincare application in progress', label: 'Application', type: 'application' },
-    { src: product.skinImage || 'photo-1616394584738-fc6e612e71b9', alt: 'Close-up of healthy-looking skin texture', label: 'Skin close-up', type: 'skin' },
+    ...(product.applicationImage ? [{ src: product.applicationImage, alt: 'Skincare application in progress', label: 'Application', type: 'application' }] : []),
+    ...(product.skinImage ? [{ src: product.skinImage, alt: 'Close-up of healthy-looking skin texture', label: 'Skin close-up', type: 'skin' }] : []),
   ];
   const [activeImage, setActiveImage] = useState(0);
   const ingredients = product.ingredients || 'Please check the product packaging for the full ingredient list.';
