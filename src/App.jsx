@@ -69,8 +69,8 @@ const money = (value) => 'R ' + value.toFixed(2);
 
 const heroSlides = [
   { number: '01', eyebrow: 'YOUR SKIN. YOUR STORY.', title: 'Feel good in', accent: 'your own skin.', description: 'Thoughtful skincare for the moments you give back to yourself. Meet your new everyday ritual.', cta: 'Explore the collection', note: 'Made for your daily moment of care', image: '/assets/logo/HeroImage.png', alt: 'Woman gently applying face cream to her cheek', caption: 'THE TrendyChart EDIT · EVERYDAY ESSENTIALS' },
-  { number: '02', eyebrow: 'CLEANSE · REFRESH · REVEAL', title: 'A fresh start', accent: 'for your skin.', description: 'Wash away the day and welcome a clean, refreshed feeling with our gentle everyday face wash.', cta: 'Discover face care', note: 'A simple first step in your routine', image: '/assets/logo/face-wash-100ml-application.PNG', alt: 'TrendyChart face wash in a skincare application setting', caption: 'FACE CARE · DAILY CLEANSING' },
-  { number: '03', eyebrow: 'RADIANT · EVEN TONE · HEALTHY GLOW', title: 'Let your glow', accent: 'shine through.', description: 'Give your routine a brightening boost with a serum made to hydrate and help even the look of skin tone.', cta: 'Explore brightening care', note: 'A little care, a brighter-looking glow', image: '/assets/logo/brightening-serum-50ml-application.PNG', alt: 'TrendyChart brightening serum in a skincare application setting', caption: 'FACE CARE · BRIGHTENING SERUM' }
+  { number: '02', eyebrow: 'CLEANSE · REFRESH · REVEAL', title: 'A fresh start', accent: 'for your skin.', description: 'Wash away the day and welcome a clean, refreshed feeling with our gentle everyday face wash.', cta: 'Discover face care', note: 'A simple first step in your routine', image: '/assets/logo/Designer%20(57).png', alt: 'TrendyChart face wash in a skincare application setting', caption: 'FACE CARE · DAILY CLEANSING' },
+  { number: '03', eyebrow: 'RADIANT · EVEN TONE · HEALTHY GLOW', title: 'Let your glow', accent: 'shine through.', description: 'Give your routine a brightening boost with a serum made to hydrate and help even the look of skin tone.', cta: 'Explore brightening care', note: 'A little care, a brighter-looking glow', image: '/assets/logo/Designer%20(58).png', alt: 'TrendyChart brightening serum in a skincare application setting', caption: 'FACE CARE · BRIGHTENING SERUM' }
 ];
 
 function useDialogAccessibility(dialogRef, onClose, active = true) {
@@ -417,7 +417,7 @@ export default function App() {
       <div className="header-actions"><button className="account-button" onClick={() => setAccountOpen(true)}>Account</button><button className="bag-button" onClick={() => setBagOpen(true)} aria-label={'Open shopping bag, ' + itemCount + ' items'}>Bag <span>{itemCount}</span></button></div>
     </header>
     <main id="top">
-      <section className="hero" aria-roledescription="carousel" aria-label="TrendyChart featured skincare">
+      <section className="hero" style={{ '--hero-mobile-image': `url("${heroSlides[heroSlide].image}")` }} aria-roledescription="carousel" aria-label="TrendyChart featured skincare">
         <div className="hero-copy">
           <p className="eyebrow">{heroSlides[heroSlide].eyebrow}</p>
           <h1>{heroSlides[heroSlide].title}<br /><em>{heroSlides[heroSlide].accent}</em></h1>
